@@ -18,6 +18,7 @@ Work on Lab 13 Project Goals and commit your progress to your CSUChico-CSCI211 p
 * Get all input from the dataset
   - Access the dataset (csv file) and retrieve the data needed for your project
   - Remember, you can refer to my example in the `assets/` folder, which provides one way to extract data from a csv file and put it into a format that is more similar to the input files we have used for CSCI211 programming assignments
+  - Note: this is real-world data, so some entries may be empty. There are a variety of ways you can handle empty entries. One solution is to give the entry a sentinel value (e.g. if all values are expected to be positive, you can use -1 to flag the empty value, then handle these entries appropriately depending on the task. You can check if a string is empty by using the C++ string empty() function)
 * Add the input to your data structure
   - Test that your insert function works as expected (make changes to the implementation as needed)
 * Print out all entries in a readable format
