@@ -152,6 +152,12 @@ int main(int argc, char* argv[]) {
         getline(ifile, security_delay, ',');
         getline(ifile, late_aircraft_delay, '\n');
 
+        // Note: this is real-world data, so some entries are empty and must be
+        // handled. One example of what you can do is check if the string is
+        // empty (e.g. str.empty()) and use a sentinel value so you can handle
+        // it appropriately later (e.g. use -1 for numeric values or "null" for
+        // strings).
+
         // Add all data for one entry to the converted.in file. Each value will
         // be on 1 line -- if you use all data, each entry will be 21 lines).
         // You do not need to utilize all metrics -- feel free to comment-out
