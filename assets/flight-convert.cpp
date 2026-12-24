@@ -1,15 +1,16 @@
 /*
  flight-convert.cpp
  Shelley Wong (swong26)
- Last updated: November 23, 2025
+ Last updated: December 24, 2026
 
  This program can be used to convert a CSV file with Flight Delay Data for U.S.
- Airports by Carrier (August 2013 - August 2023) to an input file that uses a
+ Airports by Carrier (January 2016 - October 2026) to an input file that uses a
  format similar to the input (.in) files we have used in CSCI 211 programming
  assignments (e.g. Video descriptions where the title, url, comment, length, and
  rating are all on different lines).
 
- Data downloaded from Kaggle:
+ Data downloaded from the Department of Transportation or from Kaggle:
+ - https://www.transtats.bts.gov/OT_Delay/OT_DelayCause1.asp
  - https://www.kaggle.com/datasets/sriharshaeedala/airline-delay
  Original data source:
  - Bureau of Transportation Statistics, Airline Service Quality Performance 234
@@ -56,6 +57,8 @@
 */
 #include <iostream>  // cin, cout, cerr, getline, endl
 #include <fstream>  // ifstream, ofstream
+#include <sstream> // stringstream
+#include <string> // string
 #include <limits>   // numeric_limits
 using namespace std;
 
@@ -125,32 +128,35 @@ int main(int argc, char* argv[]) {
     string late_aircraft_delay; // Delay attributed to late aircraft arrival.
 
 
-    // For each loop, we will get the data for a unique combination of year,
-    // month, carrier, and airport
+    // For each line in the csv file, we will get the data for a unique
+    // combination of year, month, carrier, and airport
     int count = 0;
-    while(getline(ifile, year, ',')) {
-        getline(ifile, month, ',');
-        getline(ifile, carrier, ',');
-        getline(ifile, carrier_name, ',');
-        getline(ifile, airport, ',');
-        ifile.ignore(); // ignore first quotation mark around airport_name
-        getline(ifile, airport_name, '"');
-        ifile.ignore(); // ignore comma after airport_name
-        getline(ifile, arr_flights, ',');
-        getline(ifile, arr_del15, ',');
-        getline(ifile, carrier_ct, ',');
-        getline(ifile, weather_ct, ',');
-        getline(ifile, nas_ct, ',');
-        getline(ifile, security_ct, ',');
-        getline(ifile, late_aircraft_ct, ',');
-        getline(ifile, arr_cancelled, ',');
-        getline(ifile, arr_diverted, ',');
-        getline(ifile, arr_delay, ',');
-        getline(ifile, carrier_delay, ',');
-        getline(ifile, weather_delay, ',');
-        getline(ifile, nas_delay, ',');
-        getline(ifile, security_delay, ',');
-        getline(ifile, late_aircraft_delay, '\n');
+    string line;
+    while(getline(ifile, line)) {
+        stringstream ss(line);
+        getline(ss, year, ',');
+        getline(ss, month, ',');
+        getline(ss, carrier, ',');
+        getline(ss, carrier_name, ',');
+        getline(ss, airport, ',');
+        ss.ignore(); // ignore first quotation mark around airport_name
+        getline(ss, airport_name, '"');
+        ss.ignore(); // ignore comma after airport_name
+        getline(ss, arr_flights, ',');
+        getline(ss, arr_del15, ',');
+        getline(ss, carrier_ct, ',');
+        getline(ss, weather_ct, ',');
+        getline(ss, nas_ct, ',');
+        getline(ss, security_ct, ',');
+        getline(ss, late_aircraft_ct, ',');
+        getline(ss, arr_cancelled, ',');
+        getline(ss, arr_diverted, ',');
+        getline(ss, arr_delay, ',');
+        getline(ss, carrier_delay, ',');
+        getline(ss, weather_delay, ',');
+        getline(ss, nas_delay, ',');
+        getline(ss, security_delay, ',');
+        getline(ss, late_aircraft_delay, '\n');
 
         // Note: this is real-world data, so some entries are empty and must be
         // handled. One example of what you can do is check if the string is
@@ -187,43 +193,10 @@ int main(int argc, char* argv[]) {
     }
 
     // Count entries for a sanity check; for the Airline_Delay_Cause.csv file,
-    // should have 171666 rows of data (not counting first row of table headings)
+    // should have 229555 rows of data (not counting first row of table headings)
     cout << "Count: " << count << endl;
     ifile.close();
     ofile.close();
 
     return 0;
 }
-
-/*
-  Usage recommendations from the Kaggle Flight Delay Data page:
-
-  Usage:
-  Researchers, analysts, and data enthusiasts can utilize this dataset for a
-  variety of purposes, including but not limited to:
-
-  * Performance Analysis: Assess the on-time performance of different carriers
-    at specific airports and identify potential areas for improvement.
-
-  * Trend Identification: Analyze temporal trends in delays, cancellations, and
-    diversions to understand whether certain months or periods exhibit higher
-    operational challenges.
-
-  * Root Cause Analysis: Investigate the primary contributors to delays, such as
-    carrier-related issues, weather conditions, NAS inefficiencies, security
-    concerns, or late aircraft arrivals.
-
-  * Benchmarking: Compare the performance of various carriers across different
-    airports to identify industry leaders and areas requiring attention.
-
-  * Predictive Modeling: Use historical data to develop predictive models for
-    flight delays, aiding in the development of strategies to mitigate
-    disruptions.
-
-  * Industry Insights: Contribute to a broader understanding of the factors
-    influencing operational efficiency within the U.S. aviation sector.
-
-  As users explore and analyze the dataset, they can gain valuable insights that
-  may inform decision-making processes, improve operational strategies, and
-  contribute to a more efficient and reliable air travel experience.
-*/
