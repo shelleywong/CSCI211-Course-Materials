@@ -21,8 +21,8 @@ The skill of question asking is far too rarely deliberately taught in school. Th
 
 You will need to develop a question that your CURE-E Final Project will set out to answer. This semester, you will focus on:
 
-* **Flight Delay Data**: [publicly available data on flight arrivals and delays at U.S. airports](https://www.kaggle.com/datasets/sriharshaeedala/airline-delay). This data is accessible through [Kaggle](https://www.kaggle.com/), with the data originally obtained from the Bureau of Transportation Statistics Airline Service Quality Performance 234 and licensed through [U.S. Government Works](https://www.usa.gov/government-copyright). The Bureau of Transportation Statistics provides more information for [Understanding the Reporting of Causes of Flight Delays and Cancellations](https://www.bts.gov/topics/airlines-and-airports/understanding-reporting-causes-flight-delays-and-cancellations).
-  * [Descriptions of the flight delay column headings](https://www.openintro.org/data/index.php?data=airline_delay)
+* **Flight Delay Data**: [publicly available data on flight arrivals and delays at U.S. airports](https://www.kaggle.com/datasets/sriharshaeedala/airline-delay). This data was originally obtained from the [Bureau of Transportation Statistics](https://www.transtats.bts.gov/OT_Delay/OT_DelayCause1.asp) and is also accessible through [Kaggle](https://www.kaggle.com/). The data was licensed through [U.S. Government Works](https://www.usa.gov/government-copyright). The Bureau of Transportation Statistics provides more information for [Understanding the Reporting of Causes of Flight Delays and Cancellations](https://www.bts.gov/topics/airlines-and-airports/understanding-reporting-causes-flight-delays-and-cancellations).
+  * [Descriptions of the flight delay column headings and usage recommendations](https://github.com/shelleywong/CSCI211-Course-Materials/blob/main/assets/Airline_Delay_Column_Definitions.md)
 
 ## Attitude
 
@@ -40,7 +40,7 @@ Nowadays, we have access to vast amounts of data, but it can sometimes be diffic
 * `assets/Airline_Delay_Cause.csv`
   * Each row displays airline arrival and delay data for U.S. airports, categorized by carrier, in a specific year and month (August 2013 - August 2023).
   * Columns include information for the date, carrier, airport, number of arriving flights, number of total delays, number of delays for specific causes (due to air carrier, weather, National Aviation System, security breach), and total time (in minutes) for delays due to each cause.
-  * The [structure of the dataset](https://www.kaggle.com/datasets/sriharshaeedala/airline-delay/data) is described in the **About Dataset** section; these [descriptions of the flight delay column headings](https://www.openintro.org/data/index.php?data=airline_delay) can also be used as a reference.
+  * The [structure of the dataset](https://www.kaggle.com/datasets/sriharshaeedala/airline-delay/data) is described in the **About Dataset** section; these [descriptions of the flight delay column headings](https://github.com/shelleywong/CSCI211-Course-Materials/blob/main/assets/Airline_Delay_Column_Definitions.md) can also be used as a reference.
 
 The dataset is organized, but it may not be organized how you want it to be. Even given sorted data, it can still be challenging to find specific pieces of information, or discover answers to questions that previously had no known solution.<br>
 
