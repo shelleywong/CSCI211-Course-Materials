@@ -193,7 +193,7 @@ int main(int argc, char* argv[]) {
     }
 
     // Count entries for a sanity check; for the Airline_Delay_Cause.csv file,
-    // should have 229555 rows of data (not counting first row of table headings)
+    // should have 229564 rows of data (not counting first row of table headings)
     cout << "Count: " << count << endl;
     ifile.close();
     ofile.close();
